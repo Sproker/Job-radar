@@ -1,0 +1,1 @@
+"""job-radar: Config-driven scraper for Estonian job boards."""
