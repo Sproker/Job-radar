@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "Config-driven scraper for Estonian job boards."
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "pydantic>=2.6,<3",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/job_radar"]
