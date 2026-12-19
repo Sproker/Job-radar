@@ -1,0 +1,28 @@
+name: cv_ee
+base_url: https://www.cv.ee
+
+request:
+  delay_seconds: 2.0
+  jitter_seconds: 1.0
+  timeout_seconds: 20
+  retries: 3
+
+listing:
+  url_template: "https://www.cv.ee/et/search?limit={limit}&offset={offset}&categories%5B0%5D=INFORMATION_TECHNOLOGY"
+  page_size: 20
+  max_pages: 15
+  item_css: 'li[data-testid^="vacancies-list-item-"]'
+  fields:
+    source_id:
+      css: "."
+      attr: data-testid
+      regex: '(\d+)$'
+      required: true
+    title:
+      css: 'h2.vacancy-item__title a'
+      required: true
+    url:
+      css: 'h2.vacancy-item__title a'
+      attr: href
+      transform: url
+      required: true

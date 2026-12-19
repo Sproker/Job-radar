@@ -1,0 +1,3 @@
+db_path: data/jobs.sqlite3
+failures_dir: data/failures
+log_level: INFO
